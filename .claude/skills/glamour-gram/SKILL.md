@@ -98,8 +98,11 @@ Keep this table current: add a row whenever you add a page.
 | X | `everyone-like-you.html` | Everyone Like You | sea | twin | Correlated choices: your twin, Hamilton's rule, Newcomb, the CHSH ceiling, tomorrow's you |
 | XI | `missing-rungs.html` | The Missing Rungs | ember | rung | Human to posthuman as it stands: a living timeline (keep it current: the `TIMELINE` list in its script), escape velocity, ten bits a second, the treadmill |
 | XII | `way-out.html` | The Way Out Looks Wrong | dawn | stray | Deceptive problems: Einstein's combinatory play, Maxwell's top, Dijkstra's frontier, novelty search, evolution's play, can and can't |
+| XIII | `editable-body.html` | The Editable Body | sea | morph | Editing the body, easiest to hardest: one-letter base edit (baby KJ), the BCL11A brake (Casgevy), bioelectric shape (planaria, frog), polygenic height, the minimal cell's 149 unknown essential genes; the turn: knowledge is the limit |
+| XIV | `pain-gate.html` | The Pain Gate | ember | gate | Pain as a message with dials at every link: Nav1.7 from absent (Cox 2006) to stuck open (erythromelalgia), the spinal gate (Melzack & Wall 1965), FAAH-OUT (Jo Cameron, one patient), suzetrigine's real trial results; the turn: zero useless pain |
+| XV | `day-was-shorter.html` | The Day Was Shorter | dawn | tide | Deep time read from daily growth lines: about 400 days in a Devonian coral year (Wells 1963; Scrutton 1964), lunar laser ranging at 3.83 cm a year (Farhat 2022), the textbook rule run backwards crashing the Moon versus an 18.7-hour day in 1.4-billion-year rocks (Meyers & Malinverno 2018); the turn: the same daily lines in tooth enamel |
 
-Next page: **XIII**, hue **sea**. From V onward the hues cycle ember, dawn, sea.
+Next page: **XVI**, hue **sea**. From V onward the hues cycle ember, dawn, sea.
 
 ## Accuracy
 
