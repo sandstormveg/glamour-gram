@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1016">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="GlamGram">
+<script>if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+<title>The Pain Gate · Glamour Gram</title>
+<meta name="description" content="Pain is a message, and a message can be turned down. Dial one sodium channel from silence to fire, rub a bumped elbow to close a gate in the spinal cord, meet a woman who learns of her burns by smell, and read the first trials of a new kind of painkiller as they really came out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="glam.css">
+<style>
+/* Layout: the title sits over one pain pathway, drawn left to right: a bumped elbow, a gate in the spinal cord, and the brain.
+   Ember pulses (the thin pain fibres) run toward the gate; when you tap, sea-coloured touch pulses run along a faster fibre and the
+   gate swings shut, so fewer ember pulses reach the brain. Then a zoom in three steps, molecule to circuit to drug: the volume dial
+   (one sodium channel, Nav1.7, from absent to stuck open, with the alarm point moving along a heat bar), the gate (bump, rub, and
+   look away, and watch how much of the ache reaches the brain), a woman whose chemistry turned the volume down (a case, not an
+   instrument), and the trial (the first new kind of painkiller, its real numbers against a dummy pill and an opioid). Then the
+   turn: the target is not zero pain but zero useless pain. */
+[hidden]{display:none!important}
+.hero canvas{cursor:pointer}
+.say{font-size:17px;margin:14px 0 0;min-height:1.6em;max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.dial-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.dial-row label{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.dial-row input{flex:1;min-width:160px}
+.facts .num{color:var(--ember)}
+h3{margin-top:34px}
+</style>
+</head>
+<body>
+<header class="hero" id="hero" aria-label="One pain pathway, drawn left to right: a bumped elbow, a gate in the spinal cord, and the brain. Ember pulses run along a thin pain fibre toward the gate, and those that get through make the brain glow. Tap to rub: pale touch pulses run along a faster fibre, the gate swings shut, and the glow fades.">
+  <canvas id="heroCanvas"></canvas>
+  <a class="home corner" href="./">Glamour Gram</a>
+  <div class="hero-copy"><div class="wrap">
+    <div class="eyebrow">Glamour Gram · XIV</div>
+    <h1>The Pain Gate</h1>
+    <p class="lede">Pain feels like a fact about your body. It is a message about your body, and messages can be turned down. Follow one from a single molecule to a gate in your spine to the first new kind of painkiller in decades.</p>
+  </div></div>
+</header>
+
+<main>
+<section id="silence"><div class="wrap">
+  <div class="eyebrow">The molecule</div>
+  <h2>A boy who walked on <em>coals</em></h2>
+  <p>In northern Pakistan, a boy was known for street theatre. He pushed knives through his arms and walked on burning coals, and he felt no pain. Doctors who met him traced the cause to his family. In three families from the region, children who could feel no pain all carried two broken copies of one gene, <b>SCN9A</b> (Cox et al. 2006).</p>
+  <p>The gene builds a <b>sodium channel</b> called <b>Nav1.7</b>: a pore in the skin of a nerve cell that opens to let sodium in and starts the electrical signal. Pain nerves lean on it. Without it, the message starts and dies at the first step. The children could still feel touch, and warm and cold. A burn felt like something. It did not hurt (Cox et al. 2006).</p>
+  <p>That sounds like a gift until you read what it cost. Every one of them had injured their lips or tongue by biting in early childhood, two had lost the tip of the tongue, and most had broken bones or bone infections found only because they limped. The boy died before his fourteenth birthday, after jumping from a house roof (Cox et al. 2006).</p>
+  <p>Now turn the dial yourself. The two ends are real conditions. Run the hand under a tap that heats from cool to scalding and see where the alarm goes off.</p>
+  <div class="instrument">
+    <canvas id="a1Cv" aria-label="A heat bar from cool to scalding, with a hand moving along it and a red alarm line. The dial sets how much Nav1.7 the pain nerves have, from none to stuck open. With none, the alarm never sounds and the hand stays in the scalding water. With a typical amount, it sounds at hot. Stuck open, it sounds at mere warmth."></canvas>
+    <div class="controls">
+      <div class="dial-row"><label for="a1Dial">Nav1.7</label><input type="range" id="a1Dial" min="0" max="4" step="1" value="2" aria-valuetext="typical"></div>
+    </div>
+    <div class="controls">
+      <button type="button" class="primary" id="a1Run">Run the tap from cool to scalding</button>
+    </div>
+    <div class="readout">
+      <div><div class="k">Channel</div><div class="v" id="a1Lvl">typical</div></div>
+      <div><div class="k">Alarm sounds at</div><div class="v" id="a1At">hot</div></div>
+      <div><div class="k">Hand pulled away</div><div class="v" id="a1Pull">–</div></div>
+    </div>
+    <p class="say" id="a1Say" aria-live="polite">A typical channel. Run the tap and watch where the alarm sounds.</p>
+    <p class="caption">A toy of the idea. Real Nav1.7 is not a dial with five settings, and heat is one of many pain triggers. The two ends are real: no working channel causes congenital insensitivity to pain (Cox et al. 2006), and channels that open too easily cause inherited erythromelalgia, burning pain set off by warmth (Yang et al. 2004). The middle settings stand in for the ordinary spread between people.</p>
+  </div>
+  <p>One more thing came with the silence, and nobody went looking for it. When three people without working Nav1.7 were given smell tests, they could not smell any of the odours (Weiss et al. 2011). The nose's nerves use the same part. Three people is a small test, and the authors asked for more. But the lesson is general. The body does not keep spare parts. It keeps <em>shared</em> ones.</p>
+</div></section>
+
+<section id="gate"><div class="wrap">
+  <div class="eyebrow">The circuit</div>
+  <h2>Rub it <em>better</em></h2>
+  <p>You bump your elbow and, before you think, you rub it. In 1965 Ronald Melzack and Patrick Wall proposed why that works. Pain signals do not run straight to the brain. They pass through a <b>gate</b> in the spinal cord, and that gate is shut partly by signals from the thick, fast nerve fibres that carry touch. Rubbing floods the gate with touch, and less of the ache gets through. They also predicted that the brain sends signals down to the same gate (Melzack &amp; Wall 1965).</p>
+  <p>Later work found the diagram wrong in detail: the inhibition happens in a different place in the circuit than they drew, and some nerve fibres really are dedicated to pain. The core held. Touch can damp pain in the spinal cord, electrical stimulation of touch fibres relieves pain, and the brain does control the gate from above (Mendell 2014). Your instinct to rub the elbow passed peer review in 1965. The details took decades of <em>revisions</em>.</p>
+  <div class="instrument">
+    <canvas id="a2Cv" aria-label="A diagram of the spinal gate. A thin red pain fibre and a thick pale touch fibre run into a box that stands for the gate in the spinal cord, and a line runs up from it to the brain, where a bar shows how much pain arrives. Bump the elbow to send pain; rub it to send touch and close the gate; look away to have the brain close it from above."></canvas>
+    <div class="controls">
+      <button type="button" class="primary" id="a2Bump">Bump the elbow</button>
+      <button type="button" id="a2Rub" aria-pressed="false">Rub it</button>
+      <button type="button" id="a2Look" aria-pressed="false">Look away, think of something else</button>
+    </div>
+    <div class="readout">
+      <div><div class="k">Pain sent</div><div class="v" id="a2In">0%</div></div>
+      <div><div class="k">Gate</div><div class="v" id="a2Gate">open</div></div>
+      <div><div class="k">Reaching the brain</div><div class="v" id="a2Out">0%</div></div>
+    </div>
+    <p class="say" id="a2Say" aria-live="polite">Bump the elbow, then try rubbing it.</p>
+    <p class="caption">A toy model. It shows the logic of the gate theory: touch input and signals from the brain each close the gate a little, and what reaches the brain is what gets past it. The numbers are illustrative, not measured, and the real circuit has many more cell types than one gate (Mendell 2014).</p>
+  </div>
+</div></section>
+
+<section id="dial"><div class="wrap">
+  <div class="eyebrow">The chemistry</div>
+  <h2>A woman who <em>smells</em> her burns</h2>
+  <p>Jo Cameron, from Scotland, went to a doctor at 65 with a hip that turned out to be badly worn. It did not hurt. A year later she had surgery on her hand, an operation most people find very painful, and scored her pain at zero out of ten. She has often learned she was burned by smelling burning flesh before she noticed anything else (Habib et al. 2019).</p>
+  <p>Her nerves are not missing a part. Her chemistry is turned down. She carries a small deletion in a stretch of DNA next to the gene for <b>FAAH</b>, an enzyme that breaks down anandamide, one of the body's own cannabis-like signals. The stretch had been written off as a broken copy of a gene. The team named it <b>FAAH-OUT</b>, and found her anandamide well above that of a few comparison people (Habib et al. 2019).</p>
+  <div class="facts">
+    <div><b>Pain after hand surgery</b><span class="num">0 out of 10</span><span>One gram of paracetamol in recovery, nothing after.</span></div>
+    <div><b>Anxiety score</b><span class="num">0 out of 21</span><span>On a standard anxiety questionnaire, at 70.</span></div>
+    <div><b>Wounds</b><span class="num">fast</span><span>Cuts and burns healed quickly, with little scarring.</span></div>
+  </div>
+  <p>She scored zero on the anxiety questionnaire too. The same chemistry runs through pain and fear, so turning one down seems to have turned down the other. All of this rests on one person, studied in depth: a clue to where the volume knob is, not proof of how to turn it in anyone else (Habib et al. 2019).</p>
+</div></section>
+
+<section id="trial"><div class="wrap">
+  <div class="eyebrow">The drug</div>
+  <h2>The first new <em>key</em></h2>
+  <p>Nav1.7 has a cousin on the same pain nerves, <b>Nav1.8</b>. It is not made in the brain or the spinal cord, so a drug that blocks it should quiet pain out in the body and leave the mind alone (Bertoch et al. 2025). On 30 January 2025 the US Food and Drug Administration approved <b>suzetrigine</b>, sold as Journavx, for moderate to severe short-term pain in adults: the first of a new class of painkiller, and not an opioid (FDA 2025).</p>
+  <p>A new class of painkiller sounds like a revolution. Here is what the trials found. Pick one.</p>
+  <div class="instrument">
+    <canvas id="a3Cv" aria-label="A bar chart of trial results. For each trial it shows how much more pain relief each treatment gave than the dummy pill. In the tummy-tuck trial, suzetrigine and the opioid combination were close. In the bunion trial, the opioid combination did better. In the sciatica trial, suzetrigine and the dummy pill lowered pain by the same amount."></canvas>
+    <div class="controls">
+      <div class="seg" id="a3Trials" role="group" aria-label="Choose a trial"></div>
+    </div>
+    <div class="readout">
+      <div><div class="k">People</div><div class="v" id="a3N">1,118</div></div>
+      <div><div class="k">Beat the dummy pill</div><div class="v" id="a3Pl">yes</div></div>
+      <div><div class="k">Beat the opioid</div><div class="v" id="a3Op">no</div></div>
+    </div>
+    <p class="say" id="a3Say" aria-live="polite"></p>
+    <p class="caption">For the two surgery trials, bars show extra pain relief over the dummy pill, added up over 48 hours (a score called SPID48). The opioid bar is worked out from the reported differences between the two drugs; the opioid was hydrocodone with paracetamol. For sciatica, bars show the fall in pain on a 0 to 10 scale after 12 weeks; that study was not designed to compare the two arms formally. Sources: Bertoch et al. 2025 (surgery); Vertex 2024 (sciatica).</p>
+  </div>
+  <p>A new class of drug that matches an old one in one trial and loses to it in another does not sound like a revolution. Up close, most revolutions look like a tie. The new thing is not that suzetrigine is stronger. It is <em>where</em> it works: out in the nerves, at a part the brain never uses. In the surgery trials it brought meaningful relief in about two to four hours, against eight for the dummy pill (Bertoch et al. 2025).</p>
+  <div class="callout">
+    <div class="eyebrow">How much weight it bears</div>
+    <p>The surgery trials were large, about a thousand people each, and well controlled, and the drug was approved on them. They were run by the company that makes it. They cover short-term pain after two kinds of operation, not lasting pain. In the one longer test, for sciatica, the drug and the dummy pill lowered pain by almost exactly the same amount (Vertex 2024). The most common side effects in trials were itching, muscle spasms and rash (FDA 2025). As of December 2026, it is a first key, not a master key.</p>
+  </div>
+</div></section>
+
+<section id="useless"><div class="wrap">
+  <div class="eyebrow">The turn</div>
+  <h2>Zero <em>useless</em> pain</h2>
+  <p>Put the three stories side by side. With the channel gone, a boy walked on fire and paid for it. With a chemical turned down, a woman healed fast and felt calm, and smelled her own burns. With a gate, your hand on your elbow edits what your brain is told. Pain was never one fixed thing. It is a signal passed along a chain, and every link in the chain has a dial.</p>
+  <p>So the target was never a body that cannot hurt. The boy on the coals had that. The target is pain that has stopped carrying news: the ache that goes on after the wound has healed, the alarm that rings with no fire. Of everything worth driving to zero, suffering is first, and this is the kind of suffering nobody needs, not even the body that makes it. After surgery today, about one patient in two still has moderate to severe pain, in the words of one pain specialist (UCL 2019). That is a lot of alarm with no fire left.</p>
+  <div class="callout">
+    <div class="eyebrow">Speculation, flagged</div>
+    <p>Could we one day set pain the way we set the volume on a phone: full alarm for a fresh injury, almost silent for the ache that has outlived it? The dials in this page are real, but each has been turned only crudely, in a few people or a few trials. Turning one without losing its warning is the open problem. That is a hope with evidence behind its parts, not a finding.</p>
+  </div>
+  <div class="callout">
+    <div class="eyebrow">Try this week</div>
+    <ul>
+      <li>Next time you bump something, rub it, and notice the ache dim within a few seconds. That is the gate.</li>
+      <li>Read the published account of Jo Cameron's hand surgery. It is two pages and reads like a quiet mystery.</li>
+      <li>Ask what a pain you live with is still telling you that you don't already know.</li>
+    </ul>
+  </div>
+  <p class="closer">Pain is a message, not a measurement. We are learning to turn it down, link by link, without cutting the wire.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Sources: James J. Cox et al., "An SCN9A channelopathy causes congenital inability to experience pain," <i>Nature</i> 444 (2006). Y. Yang et al., "Mutations in SCN9A, encoding a sodium channel alpha subunit, in patients with primary erythermalgia," <i>Journal of Medical Genetics</i> 41 (2004). Jan Weiss et al., "Loss-of-function mutations in sodium channel Nav1.7 cause anosmia," <i>Nature</i> 472 (2011). Ronald Melzack &amp; Patrick D. Wall, "Pain mechanisms: a new theory," <i>Science</i> 150 (1965). Lorne M. Mendell, "Constructing and deconstructing the gate theory of pain," <i>Pain</i> 155 (2014). Abdella M. Habib et al., "Microdeletion in a FAAH pseudogene identified in a patient with high anandamide concentrations and pain insensitivity," <i>British Journal of Anaesthesia</i> 123 (2019); one patient. Todd Bertoch et al., "Suzetrigine, a nonopioid NaV1.8 inhibitor for treatment of moderate-to-severe acute pain: two phase 3 randomized clinical trials," <i>Anesthesiology</i> 142 (2025). U.S. Food and Drug Administration, "FDA approves novel non-opioid treatment for moderate to severe acute pain" (30 January 2025). Vertex Pharmaceuticals, "Vertex announces results from phase 2 study of suzetrigine for the treatment of painful lumbosacral radiculopathy" (18 December 2024); a company release. University College London, "Woman with novel gene mutation lives almost pain-free" (28 March 2019), quoting Devjit Srivastava. The instruments are toy models, described in each caption, except the trial chart, which plots the published results.</p>
+  <div class="next"><a href="editable-body.html">← XIII · The Editable Body</a><a href="./">Back to Glamour Gram</a></div>
+</div></footer>
+
+<script>
+const css = getComputedStyle(document.documentElement);
+const C = k => css.getPropertyValue(k).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+function fit(cv, aspect){ const dpr = Math.min(2, devicePixelRatio || 1); const w = cv.clientWidth, h = aspect ? Math.round(w*aspect) : cv.clientHeight; if(aspect) cv.style.height = h + "px"; cv.width = w*dpr; cv.height = h*dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx, w, h}; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, x) => { const u = clamp((x - a)/(b - a), 0, 1); return u*u*(3 - 2*u); };
+function onScreen(el){ const s = {v:true}; if("IntersectionObserver" in window) new IntersectionObserver(es => { s.v = es[es.length - 1].isIntersecting; }).observe(el); return s; }
+function animate(frame, vis){ let last = performance.now(); (function loop(now){ const dt = clamp((now - last)/1000, 0, 0.05); last = now; if(!vis || vis.v) frame(dt); requestAnimationFrame(loop); })(last); }
+const tell = (el, m) => { if(el && el.textContent !== m) el.textContent = m; };
+const hex = v => { const n = parseInt(C(v).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function mix(a, b, u){ const p = hex(a), q = hex(b); return `rgb(${Math.round(p[0]+(q[0]-p[0])*u)},${Math.round(p[1]+(q[1]-p[1])*u)},${Math.round(p[2]+(q[2]-p[2])*u)})`; }
+const rgba = (v, a) => { const n = hex(v); return `rgba(${n[0]},${n[1]},${n[2]},${a})`; };
+const lerp = (a, b, u) => a + (b - a)*u;
+
+/* a pathway drawn by the hero and the gate instrument: elbow, two fibres, a gate, a line up to the brain */
+function pathway(ctx, P, open, glow, label){
+  const {ex, ey, gx, gy, bx, by, s} = P;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = rgba("--sea", 0.55); ctx.lineWidth = Math.max(2.5, s*0.05);                 // the thick, fast touch fibre
+  ctx.beginPath(); ctx.moveTo(ex, ey - s*0.12); ctx.quadraticCurveTo((ex + gx)/2, ey - s*0.5, gx - s*0.2, gy - s*0.12); ctx.stroke();
+  ctx.strokeStyle = rgba("--ember", 0.55); ctx.lineWidth = Math.max(1, s*0.016);               // the thin pain fibre
+  ctx.beginPath(); ctx.moveTo(ex, ey + s*0.06); ctx.quadraticCurveTo((ex + gx)/2, ey + s*0.3, gx - s*0.2, gy + s*0.08); ctx.stroke();
+  ctx.strokeStyle = rgba("--ink", 0.35); ctx.lineWidth = Math.max(1.5, s*0.025);                // up to the brain
+  ctx.beginPath(); ctx.moveTo(gx + s*0.2, gy); ctx.quadraticCurveTo((gx + bx)/2, gy, bx - s*0.35, by); ctx.stroke();
+  ctx.lineCap = "butt";
+  ctx.fillStyle = C("--deep"); ctx.strokeStyle = C("--line"); ctx.lineWidth = 1;                // the spinal cord segment
+  ctx.beginPath(); ctx.ellipse(gx, gy, s*0.32, s*0.42, 0, 0, 7); ctx.fill(); ctx.stroke();
+  const gap = s*0.22*open, bh = s*0.26;                                                        // the gate: two bars that close
+  ctx.fillStyle = mix("--sea", "--ember", open);
+  ctx.fillRect(gx - s*0.04, gy - gap - bh, s*0.08, bh); ctx.fillRect(gx - s*0.04, gy + gap, s*0.08, bh);
+  const R = s*0.34;                                                                            // the brain
+  const rg = ctx.createRadialGradient(bx, by, R*0.2, bx, by, R*1.9);
+  rg.addColorStop(0, rgba("--ember", 0.15 + 0.6*glow)); rg.addColorStop(1, rgba("--ember", 0));
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(bx, by, R*1.9, 0, 7); ctx.fill();
+  ctx.strokeStyle = rgba("--ink", 0.55); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(bx, by, R, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx, by - R); ctx.quadraticCurveTo(bx + R*0.2, by, bx, by + R); ctx.stroke();
+  ctx.fillStyle = rgba("--ink", 0.8); ctx.beginPath(); ctx.arc(ex, ey, Math.max(3, s*0.07), 0, 7); ctx.fill();   // the elbow
+  if(label){
+    ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute"); ctx.textAlign = "center";
+    ctx.fillText("elbow", ex, ey + s*0.34); ctx.fillText("spinal gate", gx, gy + s*0.62); ctx.fillText("brain", bx, by + R + 16);
+    ctx.textAlign = "left";
+  }
+}
+/* where a pulse is: on the pain fibre (leg 0), the touch fibre (leg 1), or the line up to the brain (leg 2) */
+function along(P, leg, u){
+  const {ex, ey, gx, gy, bx, by, s} = P, q = (a, c, b) => (1-u)*(1-u)*a + 2*(1-u)*u*c + u*u*b;
+  if(leg === 0) return [q(ex, (ex + gx)/2, gx - s*0.2), q(ey + s*0.06, ey + s*0.3, gy + s*0.08)];
+  if(leg === 1) return [q(ex, (ex + gx)/2, gx - s*0.2), q(ey - s*0.12, ey - s*0.5, gy - s*0.12)];
+  return [q(gx + s*0.2, (gx + bx)/2, bx - s*0.35), q(gy, gy, by)];
+}
+function dot(ctx, xy, col, r, a){ ctx.globalAlpha = a; ctx.fillStyle = C(col); ctx.beginPath(); ctx.arc(xy[0], xy[1], r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+
+/* ---------- hero: one pain pathway, and a rub that closes the gate ---------- */
+(function(){
+  const cv = $("heroCanvas"); let g, P, open = 1, rub = 0, glow = 0, spawn = 0, tspawn = 0, auto = 0, rubbing = 0;
+  const pulses = [];
+  function geom(){
+    const {w, h} = g, s = Math.min(h*0.34, w*0.2);
+    const lo = w < 520 ? 0.1 : 0;   // on a phone the title runs longer, so the pathway sits lower
+    P = {ex: w*0.1, ey: h*(0.72 + lo), gx: w*0.5, gy: h*(0.7 + lo), bx: w*0.86, by: h*(0.6 + lo*1.2), s};
+  }
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    pathway(ctx, P, open, glow, false);
+    const r = Math.max(2.5, P.s*0.045);
+    pulses.forEach(p => dot(ctx, along(P, p.leg, p.u), p.leg === 1 ? "--sea" : "--ember", p.leg === 1 ? r*1.25 : r, p.a));
+    ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "right"; ctx.fillStyle = C("--mute");
+    ctx.fillText((open > 0.6 ? "gate open · the ache gets through" : "gate closing · touch crowds out the ache") + " · tap to rub", w - 14, h - 10);
+    ctx.textAlign = "left";
+  }
+  function still(){   // a meaningful still frame: some pain blocked at the gate, some through, touch on its way
+    pulses.length = 0; open = rubbing ? 0.25 : 1; glow = rubbing ? 0.15 : 0.7;
+    [0.2, 0.45, 0.7, 0.92].forEach(u => pulses.push({leg: 0, u, a: 1}));
+    (rubbing ? [0.3, 0.6, 0.85] : []).forEach(u => pulses.push({leg: 1, u, a: 1}));
+    (rubbing ? [0.4] : [0.25, 0.6]).forEach(u => pulses.push({leg: 2, u, a: 1}));
+    draw();
+  }
+  function layout(){ g = fit(cv); geom(); reduce ? still() : draw(); }
+  layout();
+  addEventListener("resize", layout);
+  document.fonts && document.fonts.ready.then(draw);
+  cv.addEventListener("pointerdown", () => { if(reduce){ rubbing = rubbing ? 0 : 1; still(); } else { rubbing = 2.6; auto = 0; } });
+  if(!reduce) animate(dt => {
+    auto += dt; if(auto > 7 && rubbing <= 0){ auto = 0; rubbing = 2.4; }
+    rubbing = Math.max(0, rubbing - dt);
+    spawn -= dt; if(spawn <= 0){ spawn = 0.32 + Math.random()*0.25; pulses.push({leg: 0, u: 0, a: 1, pass: Math.random()}); }
+    if(rubbing > 0){ tspawn -= dt; if(tspawn <= 0){ tspawn = 0.16; pulses.push({leg: 1, u: 0, a: 1}); } }
+    for(let i = pulses.length - 1; i >= 0; i--){
+      const p = pulses[i];
+      p.u += dt*(p.leg === 1 ? 1.6 : p.leg === 2 ? 0.9 : 0.55);
+      if(p.blocked){ p.a -= dt*2.5; if(p.a <= 0) pulses.splice(i, 1); continue; }
+      if(p.u >= 1){
+        if(p.leg === 1){ rub = Math.min(1, rub + 0.18); pulses.splice(i, 1); }
+        else if(p.leg === 0){ if(p.pass < open){ p.leg = 2; p.u = 0; } else { p.u = 1; p.blocked = true; } }
+        else { glow = Math.min(1, glow + 0.3); pulses.splice(i, 1); }
+      }
+    }
+    rub = Math.max(0, rub - dt*0.35); glow = Math.max(0, glow - dt*0.6);
+    open += (clamp(1 - 0.85*rub, 0.12, 1) - open)*Math.min(1, dt*4);
+    draw();
+  }, onScreen(cv));
+})();
+
+/* ---------- the volume dial: Nav1.7 from absent to stuck open, and where the alarm sounds ---------- */
+(function(){
+  const cv = $("a1Cv"), dial = $("a1Dial"); let g, lvl = 2, u = 0, running = false, fired = -1, done = false;
+  const NAME = ["none", "low", "typical", "high", "stuck open"];
+  const THR = [null, 0.88, 0.64, 0.46, 0.24];                       // where along the heat bar the alarm sounds
+  const AT = ["never", "nearly scalding", "hot", "warm to hot", "warm"];
+  const ZONE = (x) => x < 0.25 ? "cool" : x < 0.5 ? "warm" : x < 0.75 ? "hot" : "scalding";
+  const SAY = [
+    "No alarm. The hand stayed in the scalding water. The heat is felt as heat; it just doesn't hurt. This is congenital insensitivity to pain.",
+    "A late alarm, close to scalding. The hand comes out, but later than it should.",
+    "The alarm sounds at hot and the hand comes out. This is pain doing its job.",
+    "An early alarm. Safer, and more often uncomfortable.",
+    "Stuck open: the alarm sounds at mere warmth. In inherited erythromelalgia, warmth alone can set off burning pain in the hands and feet."
+  ];
+  const signal = x => THR[lvl] === null ? 0 : smooth(THR[lvl] - 0.06, THR[lvl] + 0.04, x)*(0.6 + lvl*0.12);
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, L = w*0.07, Rr = w*0.93, by = h*0.74, bh = Math.max(10, h*0.06);
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    const gr = ctx.createLinearGradient(L, 0, Rr, 0);
+    gr.addColorStop(0, C("--sea")); gr.addColorStop(0.45, C("--dawn")); gr.addColorStop(1, C("--ember"));
+    ctx.fillStyle = gr; ctx.globalAlpha = 0.8; ctx.fillRect(L, by, Rr - L, bh); ctx.globalAlpha = 1;
+    ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute"); ctx.textAlign = "center";
+    ["cool", "warm", "hot", "scalding"].forEach((z, i) => ctx.fillText(z, L + (Rr - L)*(i + 0.5)/4, by + bh + 16));
+    const top = h*0.14, sig = h*0.5;                                  // the nerve signal, drawn as the hand moves
+    ctx.strokeStyle = C("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, top + sig); ctx.lineTo(Rr, top + sig); ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillText("pain signal", L, top - 2);
+    if(THR[lvl] !== null){
+      const tx = L + (Rr - L)*THR[lvl];
+      ctx.strokeStyle = C("--ember"); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(tx, top); ctx.lineTo(tx, by); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = C("--ember"); ctx.textAlign = tx > w*0.8 ? "right" : "left"; ctx.fillText("alarm", tx + (tx > w*0.8 ? -6 : 6), top + 10);
+    }
+    const end = running || done ? u : 0;
+    ctx.strokeStyle = C("--ember"); ctx.lineWidth = 2; ctx.beginPath();
+    for(let k = 0; k <= 120; k++){ const x = k/120*end, X = L + (Rr - L)*x, Y = top + sig - signal(x)*sig*0.9; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+    ctx.stroke(); ctx.lineWidth = 1;
+    const hx = L + (Rr - L)*u, lift = fired >= 0 ? Math.min(1, (u - fired)*8 + 0.6) : 0;   // the hand, lifted once the alarm fires
+    const hy = by - bh*0.2 - lift*h*0.16, hs = Math.max(10, h*0.07);
+    ctx.fillStyle = C("--ink"); ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.ellipse(hx, hy - hs*0.4, hs*0.55, hs*0.45, 0, 0, 7); ctx.fill();
+    for(let f = -1.5; f <= 1.5; f++){ ctx.fillRect(hx + f*hs*0.28 - hs*0.08, hy - hs*0.1, hs*0.16, hs*0.6); }
+    ctx.globalAlpha = 1;
+    if(done && THR[lvl] === null){                                     // damage with no alarm
+      ctx.strokeStyle = C("--ember"); ctx.lineWidth = 2;
+      for(let k = 0; k < 3; k++){ ctx.beginPath(); for(let j = 0; j <= 10; j++){ const X = hx - hs*0.5 + j*hs*0.1, Y = hy - hs*1.3 - k*6 + Math.sin(j*1.6 + k)*3; j ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); }
+      ctx.lineWidth = 1;
+    }
+    ctx.textAlign = "left";
+  }
+  function setLvl(){
+    lvl = clamp(Math.round(+dial.value) || 0, 0, 4); dial.setAttribute("aria-valuetext", NAME[lvl]);
+    running = false; done = false; u = 0; fired = -1;
+    tell($("a1Lvl"), NAME[lvl]); tell($("a1At"), AT[lvl]); tell($("a1Pull"), "–");
+    $("a1Lvl").style.color = lvl === 0 || lvl === 4 ? C("--ember") : C("--ink");
+    tell($("a1Say"), lvl === 0 ? "No channel. Run the tap." : lvl === 4 ? "Stuck open. Run the tap." : "Channel " + NAME[lvl] + ". Run the tap and watch where the alarm sounds.");
+    draw();
+  }
+  function finish(){
+    running = false; done = true;
+    tell($("a1Pull"), fired >= 0 ? "at " + ZONE(fired) : "never");
+    $("a1Pull").style.color = fired >= 0 && fired < 0.8 ? C("--sea") : C("--ember");
+    tell($("a1Say"), SAY[lvl]); draw();
+  }
+  function run(){
+    u = 0; fired = -1; done = false;
+    if(reduce){ fired = THR[lvl] === null ? -1 : THR[lvl]; u = THR[lvl] === null ? 1 : THR[lvl] + 0.02; finish(); return; }
+    running = true;
+  }
+  dial.addEventListener("input", setLvl);
+  $("a1Run").addEventListener("click", run);
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.7 : 0.42); draw(); }
+  layout(); setLvl(); addEventListener("resize", layout);
+  if(!reduce) animate(dt => {
+    if(!running) return;
+    u = Math.min(1, u + dt*0.3);
+    if(fired < 0 && THR[lvl] !== null && u >= THR[lvl]) fired = u;
+    if(fired >= 0 && u >= fired + 0.04) { u = fired + 0.04; finish(); return; }
+    if(u >= 1) { finish(); return; }
+    draw();
+  }, onScreen(cv));
+})();
+
+/* ---------- the gate: bump, rub, look away ---------- */
+(function(){
+  const cv = $("a2Cv"); let g, P, ache = 0, rub = false, look = false, open = 1, shown = 1, glow = 0, spawn = 0, tspawn = 0, last = "";
+  const pulses = [];
+  const target = () => clamp(1 - (rub ? 0.55 : 0) - (look ? 0.3 : 0), 0.15, 1);
+  function geom(){ const {w, h} = g, s = Math.min(h*0.42, w*0.2); P = {ex: w*0.1, ey: h*0.62, gx: w*0.48, gy: h*0.58, bx: w*0.84, by: h*0.42, s}; }
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    pathway(ctx, P, shown, glow, true);
+    if(look){                                                          // a signal coming down from the brain to the gate
+      ctx.strokeStyle = rgba("--sea", 0.6); ctx.setLineDash([3, 5]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(P.bx - P.s*0.2, P.by - P.s*0.3); ctx.quadraticCurveTo((P.gx + P.bx)/2, P.gy - P.s*1.1, P.gx, P.gy - P.s*0.45); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineWidth = 1;
+    }
+    const r = Math.max(2.5, P.s*0.04);
+    pulses.forEach(p => dot(ctx, along(P, p.leg, p.u), p.leg === 1 ? "--sea" : "--ember", p.leg === 1 ? r*1.25 : r, p.a));
+    const out = ache*shown, bx = w*0.94, bt = h*0.12, bb = h*0.88;        // a bar for what reaches the brain
+    ctx.fillStyle = C("--deep"); ctx.fillRect(bx - 6, bt, 12, bb - bt);
+    ctx.fillStyle = C("--ember"); ctx.fillRect(bx - 6, bb - (bb - bt)*out, 12, (bb - bt)*out);
+  }
+  function update(){
+    const out = ache*shown;
+    tell($("a2In"), Math.round(ache*100) + "%");
+    tell($("a2Gate"), shown > 0.8 ? "open" : shown > 0.45 ? "half closed" : "mostly closed");
+    tell($("a2Out"), Math.round(out*100) + "%");
+    $("a2Out").style.color = out > 0.5 ? C("--ember") : C("--ink");
+    let m;
+    if(ache < 0.05) m = rub || look ? "The gate is closing, but there is nothing to block yet. Bump the elbow." : "Bump the elbow, then try rubbing it.";
+    else if(rub && look) m = "Rub and distraction together close the gate as far as it goes. It never shuts completely: a gate is a volume knob, not an off switch.";
+    else if(rub) m = "Touch floods the gate and less of the ache gets through. The injury hasn't changed. The message has.";
+    else if(look) m = "The brain sends signals down to the same gate. Part of why distraction helps happens here, in the spinal cord.";
+    else m = "With the gate open, most of the ache gets through.";
+    if(m !== last){ last = m; tell($("a2Say"), m); }
+  }
+  function set(id, v){ $(id).setAttribute("aria-pressed", v ? "true" : "false"); }
+  $("a2Bump").addEventListener("click", () => { ache = 1; glow = 0.4; if(reduce) shown = target(); update(); draw(); });
+  $("a2Rub").addEventListener("click", () => { rub = !rub; set("a2Rub", rub); if(reduce) shown = target(); update(); draw(); });
+  $("a2Look").addEventListener("click", () => { look = !look; set("a2Look", look); if(reduce) shown = target(); update(); draw(); });
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.75 : 0.45); geom(); draw(); }
+  layout(); update(); addEventListener("resize", layout);
+  if(reduce) return;
+  animate(dt => {
+    shown += (target() - shown)*Math.min(1, dt*3);
+    ache = Math.max(0, ache - dt*0.045);
+    if(ache > 0.05){ spawn -= dt; if(spawn <= 0){ spawn = 0.18 + (1 - ache)*0.6; pulses.push({leg: 0, u: 0, a: 1, pass: Math.random()}); } }
+    if(rub){ tspawn -= dt; if(tspawn <= 0){ tspawn = 0.14; pulses.push({leg: 1, u: 0, a: 1}); } }
+    for(let i = pulses.length - 1; i >= 0; i--){
+      const p = pulses[i];
+      p.u += dt*(p.leg === 1 ? 1.6 : p.leg === 2 ? 0.9 : 0.55);
+      if(p.blocked){ p.a -= dt*2.5; if(p.a <= 0) pulses.splice(i, 1); continue; }
+      if(p.u >= 1){
+        if(p.leg === 1) pulses.splice(i, 1);
+        else if(p.leg === 0){ if(p.pass < shown){ p.leg = 2; p.u = 0; } else { p.u = 1; p.blocked = true; } }
+        else { glow = Math.min(1, glow + 0.2); pulses.splice(i, 1); }
+      }
+    }
+    glow = Math.max(0, glow - dt*0.5);
+    update(); draw();
+  }, onScreen(cv));
+})();
+
+/* ---------- the trial: the published results, plotted ---------- */
+(function(){
+  const cv = $("a3Cv"); let g, k = 0, grow = 1;
+  const T = [
+    {lab: "Tummy tuck", n: "1,118", unit: "extra relief over 48 hours (SPID48)", bars: [["Dummy pill", 0], ["Suzetrigine", 48.4], ["Hydrocodone + paracetamol", 41.8]], pl: "yes", op: "no, about level",
+     say: "After a tummy tuck, suzetrigine clearly beat the dummy pill and finished about level with the opioid: a 6.6-point edge that could be chance."},
+    {lab: "Bunion surgery", n: "1,073", unit: "extra relief over 48 hours (SPID48)", bars: [["Dummy pill", 0], ["Suzetrigine", 29.3], ["Hydrocodone + paracetamol", 49.5]], pl: "yes", op: "no, the opioid did better",
+     say: "After bunion surgery, suzetrigine beat the dummy pill, and the opioid beat suzetrigine."},
+    {lab: "Sciatica, 12 weeks", n: "218", unit: "fall in pain, 0 to 10 scale", bars: [["Dummy pill", 1.98], ["Suzetrigine", 2.02]], pl: "no clear difference", op: "not tested",
+     say: "For sciatica, pain fell by 2.02 points on suzetrigine and by 1.98 on the dummy pill. Both groups got better, and the drug added almost nothing you could see."}
+  ];
+  const COL = ["--mute", "--ember", "--dawn"];
+  const box = $("a3Trials");
+  T.forEach((tr, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = tr.lab; b.setAttribute("aria-pressed", i === k ? "true" : "false");
+    b.addEventListener("click", () => { k = i; grow = reduce ? 1 : 0; box.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", j === k ? "true" : "false")); update(); draw(); });
+    box.append(b);
+  });
+  function update(){
+    const tr = T[k];
+    tell($("a3N"), tr.n); tell($("a3Pl"), tr.pl); tell($("a3Op"), tr.op); tell($("a3Say"), tr.say);
+    $("a3Pl").style.color = tr.pl === "yes" ? C("--sea") : C("--ember");
+  }
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, tr = T[k], max = k === 2 ? 2.5 : 55, L = Math.min(w*0.42, 210), Rr = w - 54, n = tr.bars.length;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute"); ctx.textAlign = "left";
+    ctx.fillText(tr.unit, 12, 20);
+    const rowH = (h - 44)/3;
+    tr.bars.forEach(([name, v], i) => {
+      const y = 36 + rowH*i + rowH*0.2, bh = Math.max(12, rowH*0.45), len = (Rr - L)*(v/max)*grow;
+      ctx.fillStyle = C("--ink"); ctx.font = `${w < 520 ? 12 : 14}px Newsreader, serif`; ctx.textAlign = "right";
+      const words = w < 520 && name.length > 14 ? name.split(" + ") : [name];
+      words.forEach((s, j) => ctx.fillText(s + (j < words.length - 1 ? " +" : ""), L - 10, y + bh*0.7 + (j - (words.length - 1)/2)*15));
+      ctx.fillStyle = C("--deep"); ctx.fillRect(L, y, Rr - L, bh);
+      ctx.fillStyle = C(COL[i]); ctx.fillRect(L, y, Math.max(v === 0 ? 2 : 0, len), bh);
+      ctx.font = "12px JetBrains Mono, monospace"; ctx.textAlign = "left"; ctx.fillStyle = C("--ink");
+      ctx.fillText(v === 0 ? "baseline" : v.toFixed(k === 2 ? 2 : 1), L + Math.max(2, len) + 6, y + bh*0.72);
+    });
+  }
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.72 : 0.38); draw(); }
+  layout(); update(); addEventListener("resize", layout);
+  document.fonts && document.fonts.ready.then(draw);
+  if(!reduce) animate(dt => { if(grow < 1){ grow = Math.min(1, grow + dt*1.6); draw(); } }, onScreen(cv));
+})();
+</script>
+</body>
+</html>
