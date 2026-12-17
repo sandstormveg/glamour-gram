@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1016">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="GlamGram">
+<script>if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+<title>The Day Was Shorter · Glamour Gram</title>
+<meta name="description" content="390 million years ago a year had about 400 days. Count them in a fossil coral, fire a laser at a mirror on the Moon, run today's tidal braking backwards until it breaks, and find the diary your own teeth are keeping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="glam.css">
+<style>
+/* Layout: the title sits over the Earth and Moon. The Earth spins, a tidal bulge rides just ahead of the Moon, and the Moon circles.
+   Tap to go back 1.4 billion years: the Moon's orbit shrinks and the Earth spins faster. Then four steps: count a year in a fossil
+   coral (today, 300 and 390 million years ago, and the rock record at 1.4 billion), fire a laser at the Apollo 11 mirror and count the
+   photons that come home, the tidal brake (ancient eclipses and the corals agree), and run today's braking backwards until the Moon
+   hits the Earth, which it didn't. Then the turn: your own teeth keep a daily record, with a line for the day you were born. */
+[hidden]{display:none!important}
+.hero canvas{cursor:pointer}
+.say{font-size:17px;margin:14px 0 0;min-height:1.6em;max-width:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.dial-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.dial-row label{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.dial-row input{flex:1;min-width:160px}
+.facts .num{color:var(--dawn)}
+</style>
+</head>
+<body>
+<header class="hero" id="hero" aria-label="The Earth and Moon. The Earth spins, its oceans bulge toward the Moon, and the bulge rides slightly ahead of it. Tap to go back 1.4 billion years: the Moon's orbit is smaller, and the Earth spins faster, with an 18.7-hour day. Tap again to return to now.">
+  <canvas id="heroCanvas"></canvas>
+  <a class="home corner" href="./">Glamour Gram</a>
+  <div class="hero-copy"><div class="wrap">
+    <div class="eyebrow">Glamour Gram · XV</div>
+    <h1>The Day Was Shorter</h1>
+    <p class="lede">On average, each day is a sliver longer than the one before. The Moon is the brake, and it is leaving. Read the evidence in a fossil, a mirror on the Moon, a Babylonian clay tablet, and your own teeth.</p>
+  </div></div>
+</header>
+
+<main>
+<section id="coral"><div class="wrap">
+  <div class="eyebrow">The diary</div>
+  <h2>A year of <em>400</em> days</h2>
+  <p>A coral grows a thin ridge of limestone each day, and its growth slows and speeds with the seasons, so the ridges bunch into yearly bands. In 1963 the palaeontologist John Wells counted the ridges on corals from the Middle Devonian of New York and Ontario, about 390 million years old. A modern coral lays about 360 in a year. His fossils laid about 400, between 385 and 410 (Wells 1963).</p>
+  <p>The year has not got shorter. The day has got longer. Assuming, as Wells did, that the Earth's trip around the Sun has kept its length, 400 days in a year means each day lasted about 21.9 hours. A year later Colin Scrutton found the same corals also grew in bands of about thirty ridges: a monthly tide. He read 13 months of 30½ days (Scrutton 1964). The coral kept a diary of the Earth's spin. It waited 390 million years for a <em>reader</em>.</p>
+  <div class="instrument">
+    <canvas id="b1Cv" aria-label="A strip of coral, one ridge for each day, laid in rows. Choose a coral or a rock record, then count one year. A counter ticks up ridge by ridge, and the length of the day is worked out from the count."></canvas>
+    <div class="controls">
+      <div class="seg" id="b1Picks" role="group" aria-label="Choose a record"></div>
+    </div>
+    <div class="controls">
+      <button type="button" class="primary" id="b1Count">Count one year</button>
+    </div>
+    <div class="readout">
+      <div><div class="k">Days in a year</div><div class="v" id="b1Days">–</div></div>
+      <div><div class="k">Length of a day</div><div class="v" id="b1Hours">–</div></div>
+      <div><div class="k">Days in a month</div><div class="v" id="b1Month">–</div></div>
+    </div>
+    <p class="say" id="b1Say" aria-live="polite">Pick a record and count a year.</p>
+    <p class="caption">The ridges are drawn, not photographed, and the counts are the published ones: about 400 for Middle Devonian corals and 385 to 390 for Pennsylvanian corals, about 300 million years old (Wells 1963), and 13 months of 30½ days in the Devonian (Scrutton 1964). The oldest record is not a coral: Meyers and Malinverno (2018) read 18.68 hours, plus or minus 0.25, from cycles in 1.4-billion-year-old rock layers in China. Day length here is 365.25 days of 24 hours shared out over the counted days.</p>
+  </div>
+</div></section>
+
+<section id="mirror"><div class="wrap">
+  <div class="eyebrow">The measurement</div>
+  <h2>A mirror on the <em>Moon</em></h2>
+  <p>In 1969 the crew of Apollo 11 left a panel of reflectors on the Moon. Observatories still fire laser pulses at it and time the trip there and back. So few photons survive the journey that, in good conditions, one comes home every few seconds (NASA). That is enough. Timing them shows the Moon moving away from us by 3.83 centimetres a year (Farhat et al. 2022), about as fast as your fingernails grow (Benningfield 2024).</p>
+  <p>The Moon is leaving at the speed of a fingernail, and we know because two people left a mirror there and went home.</p>
+  <div class="instrument">
+    <canvas id="b2Cv" aria-label="A telescope on Earth fires laser pulses at a reflector on the Moon. Most of the light is lost. Now and then a single photon comes back, and the readout counts pulses fired and photons home, and shows how far the Moon has moved away while you watched."></canvas>
+    <div class="controls">
+      <button type="button" class="primary" id="b2Fire" aria-pressed="false">Fire the laser</button>
+      <button type="button" id="b2Year">Wait a year</button>
+    </div>
+    <div class="readout">
+      <div><div class="k">Pulses fired</div><div class="v" id="b2Shots">0</div></div>
+      <div><div class="k">Photons home</div><div class="v" id="b2Back">0</div></div>
+      <div><div class="k">Moon's retreat while you watched</div><div class="v" id="b2Away">0 nm</div></div>
+    </div>
+    <p class="say" id="b2Say" aria-live="polite">Fire the laser and wait for light to come home. The round trip takes about 2.6 seconds.</p>
+    <p class="caption">A toy of the measurement. The round trip of about 2.56 seconds is the light travel time to the Moon's average distance and back. The chance of a photon returning is set so one comes home every few seconds, as NASA describes for good conditions; real stations fire many pulses a second, and the return rate depends on the telescope and the sky. The retreat counter uses 3.83 centimetres a year, which is about 1.2 nanometres a second.</p>
+  </div>
+</div></section>
+
+<section id="brake"><div class="wrap">
+  <div class="eyebrow">The mechanism</div>
+  <h2>The tide is a <em>brake</em></h2>
+  <p>The Moon's pull raises the oceans into a bulge. The Earth spins faster than the Moon circles, so the spin drags the bulge a little ahead of the Moon. Two things follow. The Moon tugs back on the bulge, and that friction slows the Earth's spin. The bulge tugs the Moon forward, and the Moon climbs into a wider orbit. The spin the Earth loses, the Moon's orbit gains. That is the whole story of the shorter day, in one sentence: the Earth is paying the Moon to leave.</p>
+  <p>You can check it with clay. Babylonian astronomers timed eclipses from 720 BC onward, and Chinese, Greek and Arab astronomers added more. An eclipse is seen only where the Earth has turned to face it, so an ancient record of where and when one was seen pins down how fast the Earth was spinning. From those records and later telescope timings, Stephenson and colleagues found the day lengthening by 1.8 thousandths of a second per century (Stephenson et al. 2016).</p>
+  <div class="facts">
+    <div><b>Babylonian clay, ancient eclipses</b><span class="num">+1.8 ms per century</span><span>From records spanning 720 BC to AD 2015.</span></div>
+    <div><b>Devonian corals, 390 million years</b><span class="num">about +1.9 ms per century</span><span>The average needed to stretch 21.9 hours to 24.</span></div>
+    <div><b>Tides alone</b><span class="num">+2.3 ms per century</span><span>What the tidal brake should do on its own.</span></div>
+  </div>
+  <p>A clay tablet and a fossil coral, 390 million years apart, agree on the braking to within a few tenths of a millisecond per century. The gap between the tides' 2.3 and the measured 1.8 is real too. Part of it is the Earth's crust still rising back after the weight of the last ice sheets lifted, which speeds the spin a little, the way a skater spins faster with arms pulled in (Stephenson et al. 2016). The coral figure is a long average, worked out here from Wells's count, not a measurement of any one century.</p>
+</div></section>
+
+<section id="backwards"><div class="wrap">
+  <div class="eyebrow">The puzzle</div>
+  <h2>Run it <em>backwards</em></h2>
+  <p>If the Moon is leaving, it was once closer, and tides grow much stronger as the Moon comes nearer. Take today's rate and run the textbook rule backwards. Slide the clock and see where it takes you.</p>
+  <div class="instrument">
+    <canvas id="b3Cv" aria-label="A chart of the Earth-Moon distance against time before now, from today back to 4.5 billion years. A line shows the simple rule: today's recession run backwards, falling slowly and then plunging to zero about 1.5 billion years ago. Dots show measurements: today, 55 million years ago, and 1.4 billion years ago, when the Moon was still 340,900 kilometres away."></canvas>
+    <div class="controls">
+      <div class="dial-row"><label for="b3Time">Time ago</label><input type="range" id="b3Time" min="0" max="45" step="1" value="0" aria-valuetext="now"></div>
+    </div>
+    <div class="controls">
+      <button type="button" id="b3Show" aria-pressed="false">Show the rock record</button>
+    </div>
+    <div class="readout">
+      <div><div class="k">When</div><div class="v" id="b3When">now</div></div>
+      <div><div class="k">Simple rule says</div><div class="v" id="b3Rule">384,400 km</div></div>
+      <div><div class="k">Rock record says</div><div class="v" id="b3Rec">–</div></div>
+    </div>
+    <p class="say" id="b3Say" aria-live="polite">Slide the clock back.</p>
+    <p class="caption">The line is the textbook rule of constant tidal friction, in which the Moon's recession rate scales with its distance to the power of minus 5.5, started from today's 3.83 centimetres a year. It reaches the Earth about 1.5 billion years ago, as Farhat et al. (2022) describe. The dots are measurements: lunar laser ranging today, and cycles in rock layers 55 million years old (Walvis Ridge) and 1.4 billion years old (Xiamaling Formation), from Meyers and Malinverno (2018). The Moon formed about 4.4 billion years ago.</p>
+  </div>
+  <p>The simple rule puts the Moon inside the Earth 1.5 billion years ago. Less than 150 million years after that crash, the rocks of northern China show the Moon calmly circling at 340,900 kilometres (Meyers &amp; Malinverno 2018). So the rule is wrong about the past, and the interesting part is why. Today's braking is unusually strong. The present continents block the tide's path around the globe, and the shallow seas along them soak up its energy, so the oceans sit close to a resonance with the Moon's pull. For most of Earth's history the brake was gentler (Farhat et al. 2022). Today's recession runs at about three times its long-run average (Benningfield 2024). We happen to live in a <em>fast</em> era of a slow process.</p>
+</div></section>
+
+<section id="teeth"><div class="wrap">
+  <div class="eyebrow">The turn</div>
+  <h2>You keep the <em>minutes</em> too</h2>
+  <p>The coral is not special. Anything that grows in rhythm writes the rhythm down. Your tooth enamel was laid in daily layers, a few thousandths of a millimetre each, with a stronger line about once a week, every seven to nine days of growth (Embryo Project). And one line in the teeth that were forming when you arrived is different from the rest. It marks the day you were born (Antoine et al. 2009). Your milk teeth carry a birth certificate written in enamel, and nobody had to file it.</p>
+  <p>Page I said a memory is a footprint pointing back to its cause. Here the footprints are the size of the planet's history. A spinning Earth and a circling Moon wrote into coral, rock, clay and teeth, and every one of those records agrees. The universe keeps its own minutes. Learning to read them is how we found out the day was shorter.</p>
+  <div class="callout">
+    <div class="eyebrow">Speculation, flagged</div>
+    <p>As the Moon drifts out it looks smaller, and one day it will be too small to cover the Sun. The astronomer Jean Meeus estimated that total solar eclipses begin to vanish in about 620 million years and end entirely in about 1.2 billion, though the Moon's changing orbit makes the timing uncertain, and the ageing Sun is likely to have made the Earth uninhabitable first (Benningfield 2024). That is an estimate from models, not a measurement. We live in the window when they line up.</p>
+  </div>
+  <div class="callout">
+    <div class="eyebrow">Try this week</div>
+    <ul>
+      <li>Count the rings on a cut tree or the lines on a fish scale, and ask what each line was counting.</li>
+      <li>At the next full Moon, find the Sea of Tranquillity, the dark patch where Apollo 11 landed. The mirror is still there, and still in use.</li>
+      <li>Keep a child's lost milk tooth. Under a microscope, it carries a line from the day they were born.</li>
+    </ul>
+  </div>
+  <p class="closer">The Moon is leaving at the speed of a fingernail. Everything that grows keeps the minutes, and we have learned to read them.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Sources: John W. Wells, "Coral growth and geochronometry," <i>Nature</i> 197 (1963). Colin T. Scrutton, "Periodicity in Devonian coral growth," <i>Palaeontology</i> 7 (1964). Stephen R. Meyers &amp; Alberto Malinverno, "Proterozoic Milankovitch cycles and the history of the solar system," <i>Proceedings of the National Academy of Sciences</i> 115 (2018). NASA Goddard, "Measuring the Moon's distance" (eclipse.gsfc.nasa.gov). Mohammad Farhat, Pierre Auclair-Desrotour, Gwenaël Boué &amp; Jacques Laskar, "The resonant tidal evolution of the Earth-Moon distance," <i>Astronomy &amp; Astrophysics</i> 665 (2022), citing the lunar laser ranging rate of Williams &amp; Boggs (2016). Damond Benningfield, "The end of the eclipse," <i>Eos</i> (26 March 2024), on Jean Meeus, <i>More Mathematical Astronomy Morsels</i> (2002). F. R. Stephenson, L. V. Morrison &amp; C. Y. Hohenkerk, "Measurement of the Earth's rotation: 720 BC to AD 2015," <i>Proceedings of the Royal Society A</i> 472 (2016). The Embryo Project Encyclopedia (Arizona State University), "Biological clocks and the formation of human tooth enamel." D. Antoine, S. Hillson &amp; M. C. Dean, "The developmental clock of dental enamel: a test for the periodicity of prism cross-striations in modern humans and an evaluation of the most likely sources of error in histological studies of this kind," <i>Journal of Anatomy</i> 214 (2009). The coral and laser instruments are toy models, described in each caption; the chart plots a textbook rule against published measurements.</p>
+  <div class="next"><a href="pain-gate.html">← XIV · The Pain Gate</a><a href="./">Back to Glamour Gram</a></div>
+</div></footer>
+<script>
+const css = getComputedStyle(document.documentElement);
+const C = k => css.getPropertyValue(k).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+function fit(cv, aspect){ const dpr = Math.min(2, devicePixelRatio || 1); const w = cv.clientWidth, h = aspect ? Math.round(w*aspect) : cv.clientHeight; if(aspect) cv.style.height = h + "px"; cv.width = w*dpr; cv.height = h*dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx, w, h}; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, x) => { const u = clamp((x - a)/(b - a), 0, 1); return u*u*(3 - 2*u); };
+function onScreen(el){ const s = {v:true}; if("IntersectionObserver" in window) new IntersectionObserver(es => { s.v = es[es.length - 1].isIntersecting; }).observe(el); return s; }
+function animate(frame, vis){ let last = performance.now(); (function loop(now){ const dt = clamp((now - last)/1000, 0, 0.05); last = now; if(!vis || vis.v) frame(dt); requestAnimationFrame(loop); })(last); }
+const tell = (el, m) => { if(el && el.textContent !== m) el.textContent = m; };
+const hex = v => { const n = parseInt(C(v).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function mix(a, b, u){ const p = hex(a), q = hex(b); return `rgb(${Math.round(p[0]+(q[0]-p[0])*u)},${Math.round(p[1]+(q[1]-p[1])*u)},${Math.round(p[2]+(q[2]-p[2])*u)})`; }
+const rgba = (v, a) => { const n = hex(v); return `rgba(${n[0]},${n[1]},${n[2]},${a})`; };
+const lerp = (a, b, u) => a + (b - a)*u;
+const fmt = n => Math.round(n).toLocaleString("en-GB");
+
+/* ---------- hero: Earth, its tidal bulge, and the Moon; tap to go back 1.4 billion years ---------- */
+(function(){
+  const cv = $("heroCanvas"); let g, k = 0, target = 0, th = 0.6, spin = 0;
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, phone = w < 520;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    const cx = w*(phone ? 0.5 : 0.56), cy = h*(phone ? 0.8 : 0.74), re = Math.min(h*0.075, w*0.08);
+    const sc = lerp(1, 340900/384400, k), rx = Math.min(w*0.42, 430)*sc, ry = rx*0.26;
+    const mx = cx + rx*Math.cos(th), my = cy + ry*Math.sin(th), mr = Math.max(4, re*0.27);
+    ctx.strokeStyle = rgba("--ink", 0.18); ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.stroke();
+    const moon = () => { ctx.fillStyle = C("--ink"); ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill(); ctx.globalAlpha = 1; };
+    if(Math.sin(th) < 0) moon();
+    const ang = Math.atan2(my - cy, mx - cx) + 0.28;          // the bulge rides a little ahead of the Moon
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+    ctx.fillStyle = rgba("--sea", 0.28); ctx.beginPath(); ctx.ellipse(0, 0, re*1.32, re*1.04, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = C("--deep"); ctx.strokeStyle = C("--sea"); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, re, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = rgba("--dawn", 0.55); ctx.lineWidth = 1;   // meridians turning with the spin
+    for(let m = 0; m < 6; m++){ const p = spin + m*Math.PI/3, s = Math.sin(p); if(Math.cos(p) < 0) continue;
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.abs(s)*re, re, 0, s > 0 ? -Math.PI/2 : Math.PI/2, s > 0 ? Math.PI/2 : Math.PI*1.5); ctx.stroke(); }
+    if(Math.sin(th) >= 0) moon();
+    ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "right"; ctx.fillStyle = C("--mute");
+    ctx.fillText(k < 0.5 ? "now · a 24-hour day · tap to go back 1.4 billion years" : "1.4 billion years ago · an 18.7-hour day · tap to return", w - 14, h - 10);
+    ctx.textAlign = "left";
+  }
+  function layout(){ g = fit(cv); draw(); }
+  layout(); addEventListener("resize", layout);
+  document.fonts && document.fonts.ready.then(draw);
+  cv.addEventListener("pointerdown", () => { target = target ? 0 : 1; if(reduce){ k = target; draw(); } });
+  if(!reduce) animate(dt => {
+    k += (target - k)*Math.min(1, dt*1.2);
+    const sc = lerp(1, 340900/384400, k), day = lerp(24, 18.68, k);
+    th += dt*0.32*Math.pow(sc, -1.5);                     // a closer Moon circles faster
+    spin += dt*2.2*24/day;                                 // and a younger Earth spins faster
+    draw();
+  }, onScreen(cv));
+})();
+
+/* ---------- count a year in a coral ---------- */
+(function(){
+  const cv = $("b1Cv"); let g, k = 2, shown = 0, counting = false;
+  const R = [
+    {lab: "Today", days: 365.25, show: "365", month: 29.53, mtxt: "29.5", rock: false,
+     say: "Today: 365 days of 24 hours. Wells's living coral laid about 360 lines a year, close enough to trust the method."},
+    {lab: "Coral, 300 million years", days: 387.5, show: "385 to 390", month: 0, mtxt: "–", rock: false,
+     say: "Wells's Pennsylvanian corals laid 385 to 390 lines a year: a day of about 22.6 hours."},
+    {lab: "Coral, 390 million years", days: 400, show: "about 400", month: 30.5, mtxt: "30½", rock: false,
+     say: "About 400 days, in 13 monthly bands of about 30½. A day of about 21.9 hours. The month held more days than ours, but they were so short that it was still briefer, about 28 of today's days: the Moon was closer and circled faster."},
+    {lab: "Rock, 1.4 billion years", days: 469.3, show: "about 469", month: 0, mtxt: "–", rock: true,
+     say: "No coral is this old. Cycles in rock layers give an 18.7-hour day, so about 469 days in a year. Computed from the rock, not counted."}
+  ];
+  const box = $("b1Picks");
+  R.forEach((r, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = r.lab; b.setAttribute("aria-pressed", i === k ? "true" : "false");
+    b.addEventListener("click", () => { k = i; shown = 0; counting = false; box.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", j === k ? "true" : "false")); clear(); draw(); });
+    box.append(b);
+  });
+  function clear(){ tell($("b1Days"), "–"); tell($("b1Hours"), "–"); tell($("b1Month"), "–"); tell($("b1Say"), R[k].lab + ". Count one year."); }
+  function done(){
+    const r = R[k]; counting = false; shown = Math.ceil(r.days);
+    tell($("b1Days"), r.show); tell($("b1Hours"), (365.25*24/r.days).toFixed(1) + " hours"); tell($("b1Month"), r.mtxt); tell($("b1Say"), r.say);
+    $("b1Hours").style.color = k ? C("--dawn") : C("--ink"); draw();
+  }
+  $("b1Count").addEventListener("click", () => { shown = 0; if(reduce) done(); else { counting = true; tell($("b1Say"), "Counting…"); } });
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, r = R[k], n = Math.ceil(r.days), rows = 4, per = Math.ceil(n/rows), L = 16, Rr = w - 16, top = 30, rh = (h - top - 20)/rows;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute"); ctx.textAlign = "left";
+    ctx.fillText(r.rock ? "rock record · days computed from the cycles, drawn as lines" : "one ridge a day · one row is about a season", L, 18);
+    ctx.textAlign = "right"; ctx.fillStyle = C("--dawn"); ctx.fillText(shown ? shown + (shown >= n ? " · one year" : "") : "", Rr, 18); ctx.textAlign = "left";
+    const dx = (Rr - L)/per;
+    for(let i = 0; i < n; i++){
+      const row = Math.floor(i/per), col = i % per, x = L + dx*(col + 0.5), y0 = top + rh*row + rh*0.12, y1 = top + rh*(row + 1) - rh*0.12;
+      if(r.month && Math.floor(i/r.month) % 2 === 0){ ctx.fillStyle = rgba("--dawn", 0.07); ctx.fillRect(x - dx/2, y0, dx, y1 - y0); }
+      const wob = Math.sin(i*0.7)*rh*0.04;
+      ctx.strokeStyle = i < shown ? C("--dawn") : r.rock ? rgba("--mute", 0.45) : rgba("--ink", 0.38);
+      ctx.lineWidth = Math.max(0.6, Math.min(1.4, dx*0.45));
+      ctx.beginPath(); ctx.moveTo(x, y0 + wob); ctx.lineTo(x, y1 - wob); ctx.stroke();
+    }
+    ctx.lineWidth = 1;
+  }
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.62 : 0.34); draw(); }
+  layout(); clear(); addEventListener("resize", layout);
+  if(!reduce) animate(dt => { if(!counting) return; shown = Math.min(Math.ceil(R[k].days), shown + dt*170); shown = Math.floor(shown*10)/10; tell($("b1Days"), String(Math.floor(shown))); if(shown >= Math.ceil(R[k].days)) done(); else draw(); }, onScreen(cv));
+})();
+
+/* ---------- fire a laser at the Moon and wait for light to come home ---------- */
+(function(){
+  const cv = $("b2Cv"), btn = $("b2Fire"); let g, on = false, t = 0, next = 0, shots = 0, back = 0, away = 0, years = 0;
+  const TRIP = 2.56, RATE = 10, P = 1/40;                 // pulses a second, and the chance one comes home
+  let pulses = [];                                          // {t0, home}
+  function readouts(){
+    tell($("b2Shots"), fmt(shots)); tell($("b2Back"), fmt(back));
+    const nm = away + years*3.83e7;                         // 3.83 cm a year, in nanometres
+    tell($("b2Away"), nm >= 1e7 ? (nm/1e7).toFixed(2) + " cm" : nm >= 1e3 ? (nm/1e3).toFixed(1) + " µm" : nm.toFixed(1) + " nm");
+  }
+  btn.addEventListener("click", () => {
+    on = !on; btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.textContent = on ? "Stop firing" : "Fire the laser";
+    if(reduce && on){ shots += 40; back += 1; away += 4*1.21; readouts(); tell($("b2Say"), "Forty pulses, four seconds, one photon home. The rest of the light was lost on the way."); }
+    else tell($("b2Say"), on ? "Firing. Each pulse takes about 2.6 seconds to get there and back, so watch for the first echo." : "Stopped. " + fmt(back) + " photons home from " + fmt(shots) + " pulses.");
+    draw();
+  });
+  $("b2Year").addEventListener("click", () => {
+    years += 1; readouts();
+    tell($("b2Say"), years === 1 ? "A year later the Moon is 3.83 centimetres further off: about one fingernail's growth in a year." : years + " years: " + (years*3.83).toFixed(1) + " centimetres. A human lifetime of this is about three metres.");
+    draw();
+  });
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, phone = w < 520;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    const ex = phone ? 26 : 40, ey = h*0.62, mx = w - (phone ? 30 : 50), my = h*0.38, er = phone ? 18 : 26, mr = phone ? 10 : 14;
+    ctx.fillStyle = C("--deep"); ctx.strokeStyle = C("--sea"); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(ex - er*0.4, ey, er, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C("--ink"); ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill();
+    ctx.fillStyle = C("--dawn"); ctx.fillRect(mx - mr - 3, my - 3, 4, 6);   // the reflector
+    const sx = ex + er*0.6, sy = ey - er*0.3, rx = mx - mr - 2, ry = my;
+    ctx.strokeStyle = rgba("--ember", 0.16); ctx.lineWidth = 1; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(rx, ry); ctx.stroke(); ctx.setLineDash([]);
+    for(const p of pulses){
+      const u = (t - p.t0)/TRIP;                             // 0 to 1, out and back
+      if(u < 0.5){ const v = u*2; ctx.fillStyle = rgba("--ember", 0.9*(1 - v*0.85));
+        ctx.beginPath(); ctx.arc(lerp(sx, rx, v), lerp(sy, ry, v), 2 + v*3, 0, 7); ctx.fill(); }
+      else if(p.home){ const v = (u - 0.5)*2; ctx.fillStyle = C("--dawn");
+        ctx.beginPath(); ctx.arc(lerp(rx, sx, v), lerp(ry, sy, v), 2.6, 0, 7); ctx.fill(); }
+    }
+    ctx.font = "10px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute");
+    ctx.textAlign = "left"; ctx.fillText("telescope", 8, h - 10);
+    ctx.textAlign = "right"; ctx.fillText("reflector · 384,400 km", w - 8, h - 10); ctx.textAlign = "left";
+    ctx.fillText("not to scale", 8, 16);
+  }
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.6 : 0.3); draw(); }
+  layout(); readouts(); addEventListener("resize", layout);
+  if(!reduce) animate(dt => {
+    t += dt;
+    if(on){
+      away += dt*1.21;                                       // nanometres a second
+      while(next <= t){ shots++; pulses.push({t0: next, home: Math.random() < P}); next += 1/RATE; }
+    } else next = t;
+    for(const p of pulses) if(p.home && !p.done && t - p.t0 >= TRIP){ p.done = true; back++;
+      if(back === 1) tell($("b2Say"), "One photon home. Its round trip took 2.56 seconds, and that time, measured precisely, is the distance."); }
+    pulses = pulses.filter(p => t - p.t0 < TRIP);
+    readouts(); draw();
+  }, onScreen(cv));
+})();
+
+/* ---------- run the textbook rule backwards ---------- */
+(function(){
+  const cv = $("b3Cv"), sl = $("b3Time"), sh = $("b3Show"); let g, show = false;
+  const A0 = 384400, T = 1.54, MAXT = 4.5;                 // the naive rule hits zero about 1.54 billion years ago
+  const rule = t => t >= T ? 0 : A0*Math.pow(1 - t/T, 1/6.5);
+  const REC = [{t: 0, a: 384400, lab: "today"}, {t: 0.055, a: 383111, lab: "55 Myr"}, {t: 1.4, a: 340900, lab: "1.4 Gyr"}];
+  const tAt = () => clamp((+sl.value || 0)/10, 0, MAXT);
+  function when(t){ return t === 0 ? "now" : t < 1 ? Math.round(t*1000) + " million years ago" : t.toFixed(1) + " billion years ago"; }
+  function update(){
+    const t = tAt(), a = rule(t);
+    sl.setAttribute("aria-valuetext", when(t));
+    tell($("b3When"), when(t));
+    tell($("b3Rule"), a > 0 ? fmt(a) + " km" : "inside the Earth");
+    const rec = show ? (t === 0 ? "384,400 km" : Math.abs(t - 1.4) < 0.051 ? "340,900 km" : t > 4.4 ? "no Moon yet" : "–") : "–";
+    tell($("b3Rec"), rec);
+    let say;
+    if(t === 0) say = "Slide the clock back.";
+    else if(t < 1) say = "The rule and the record agree for now. A few thousand kilometres closer, not much drama.";
+    else if(t < T - 0.15) say = "The curve is starting to dive. Closer Moon, stronger tides, faster retreat, so going backwards it falls ever faster.";
+    else if(t < T) say = "It is plunging. The rule is about to put the Moon on the ground.";
+    else if(t <= 4.4) say = show ? "The rule says the Moon was inside the Earth. The rocks, 1.4 billion years ago, say it was 340,900 kilometres away and minding its own business." : "The rule says the Moon was inside the Earth. Something is wrong. Show the rock record.";
+    else say = "Before about 4.4 billion years ago there was no Moon to measure. The rule ran out of Moon about 3 billion years short of here.";
+    tell($("b3Say"), say);
+    draw();
+  }
+  sl.addEventListener("input", update);
+  sh.addEventListener("click", () => { show = !show; sh.setAttribute("aria-pressed", show ? "true" : "false"); sh.textContent = show ? "Hide the rock record" : "Show the rock record"; update(); });
+  function draw(){
+    if(!g) return;
+    const {ctx, w, h} = g, L = w < 520 ? 44 : 64, R = w - 14, top = 16, bot = h - 30;
+    const X = t => L + (R - L)*t/MAXT, Y = a => bot - (bot - top)*a/420000;
+    ctx.fillStyle = C("--night"); ctx.fillRect(0, 0, w, h);
+    ctx.font = "10px JetBrains Mono, monospace"; ctx.fillStyle = C("--mute"); ctx.strokeStyle = C("--line"); ctx.lineWidth = 1;
+    for(const a of [0, 100000, 200000, 300000, 400000]){ const y = Y(a);
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke(); ctx.textAlign = "right"; ctx.fillText(a ? a/1000 + "k" : "0", L - 6, y + 3); }
+    ctx.textAlign = "center";
+    for(let t = 0; t <= 4; t++) ctx.fillText(t ? t + " Gyr ago" : "now", clamp(X(t), L + 14, R - 30), h - 12);
+    ctx.textAlign = "left"; ctx.fillText("km", 4, top + 4);
+    const now = tAt();
+    ctx.fillStyle = rgba("--mute", 0.08); ctx.fillRect(X(4.4), top, R - X(4.4), bot - top);   // before the Moon formed
+    ctx.strokeStyle = rgba("--ember", 0.85); ctx.lineWidth = 2; ctx.beginPath();
+    for(let i = 0; i <= 300; i++){ const t = Math.min(T, MAXT*i/300); const x = X(t), y = Y(rule(t)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); if(t >= T) break; }
+    ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = C("--ember"); ctx.textAlign = "left"; ctx.fillText("simple rule", X(0.55), Y(rule(0.55)) - 10);
+    if(show){
+      for(const p of REC){ ctx.fillStyle = C("--dawn"); ctx.beginPath(); ctx.arc(X(p.t), Y(p.a), 5, 0, 7); ctx.fill(); }
+      ctx.fillStyle = C("--dawn"); ctx.fillText("rock record", X(1.4) + 9, Y(340900) - 8);
+    }
+    ctx.strokeStyle = C("--ink"); ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(X(now), top); ctx.lineTo(X(now), bot); ctx.stroke(); ctx.setLineDash([]);
+    const a = rule(now); ctx.fillStyle = C("--ink"); ctx.beginPath(); ctx.arc(X(now), Y(a), 4, 0, 7); ctx.fill();
+  }
+  function layout(){ g = fit(cv, cv.clientWidth < 520 ? 0.72 : 0.4); draw(); }
+  layout(); update(); addEventListener("resize", layout);
+})();
+</script>
+</body>
+</html>

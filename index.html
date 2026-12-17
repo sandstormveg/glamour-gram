@@ -140,7 +140,11 @@ const PAGES = [
   {n:"XIV", slug:"pain-gate.html", title:"The Pain Gate", hue:"--ember", gene:"gate",
    hook:"Pain is a message, and messages can be turned down. Dial one sodium channel from silence to fire, rub a bumped elbow to close a gate in your spine, meet a woman who smells her burns, and read the first trials of a new kind of painkiller.",
    effect:"Now and then a cell flares, and its neighbours' touch dims the flare before it spreads.",
-   sections:[["silence","A boy who walked on coals"],["gate","Rub it better"],["dial","A woman who smells her burns"],["trial","The first new key"],["useless","Zero useless pain"]]}
+   sections:[["silence","A boy who walked on coals"],["gate","Rub it better"],["dial","A woman who smells her burns"],["trial","The first new key"],["useless","Zero useless pain"]]},
+  {n:"XV", slug:"day-was-shorter.html", title:"The Day Was Shorter", hue:"--dawn", gene:"tide",
+   hook:"Corals kept a diary of the days. Count a Devonian year and find 400 of them, fire a laser at a mirror on the Moon, run the Moon's retreat backwards until it crashes, and find the same clock ticking in your teeth.",
+   effect:"A small moon circles the organism and raises a bulge of brightness in the cells beneath it. Its orbit widens, very slowly.",
+   sections:[["coral","A year of 400 days"],["mirror","A mirror on the Moon"],["brake","The tide is a brake"],["backwards","Run it backwards"],["teeth","You keep the minutes too"]]}
 ];
 
 const css = getComputedStyle(document.documentElement);
@@ -404,6 +408,14 @@ const motif = {
     ctx.fillRect(x - bw/2, y - gap - bh, bw, bh); ctx.fillRect(x - bw/2, y + gap, bw, bh);
     ctx.globalAlpha = 1;
   },
+  tide(x,y,R,t){   // a moon on a widening orbit, with a bulge of light that leans after it
+    const a = t*0.9, r = R*(0.62 + 0.06*((t*0.05) % 1));
+    ctx.fillStyle = C("--sea"); ctx.globalAlpha = 0.28; ctx.save(); ctx.translate(x, y); ctx.rotate(a + 0.3);
+    ctx.beginPath(); ctx.ellipse(0, 0, R*0.34, R*0.24, 0, 0, 7); ctx.fill(); ctx.restore();
+    ctx.globalAlpha = 1; ctx.strokeStyle = C("--dawn"); ctx.lineWidth = Math.max(1, R*0.03);
+    ctx.beginPath(); ctx.arc(x, y, R*0.24, 0, 7); ctx.stroke();
+    ctx.fillStyle = C("--ink"); ctx.beginPath(); ctx.arc(x + r*Math.cos(a), y + r*Math.sin(a), Math.max(1.5, R*0.07), 0, 7); ctx.fill();
+  },
   glow(x,y,R,t){ ctx.fillStyle = C("--dawn"); ctx.globalAlpha = 0.5 + 0.3*Math.sin(t); ctx.beginPath(); ctx.arc(x,y,R*0.15,0,7); ctx.fill(); ctx.globalAlpha = 1; }
 };
 
@@ -563,6 +575,9 @@ function render(t, dt){
 
   // gate gene: now and then a cell flares, and its neighbours' touch dims the flare before it spreads
   if(has("gate")) gateGene(t, dt);
+
+  // tide gene: a small moon circles the organism and raises a bulge of brightness in the cells beneath it; its orbit widens, very slowly
+  if(has("tide")) tideGene(t);
 
   // daydream gene: while it dreams, a haze closes in around it
   if(dream > 0){
@@ -741,6 +756,30 @@ function gateGene(t, dt){
   ctx.globalAlpha = 0.6*fade*touch*(1 - gSmooth(2.6, 3.2, f.age)); ctx.strokeStyle = C("--sea"); ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.arc(x, y, R + 3, 0, 7); ctx.stroke();                        // the gate closed around it
   ctx.globalAlpha = 1; ctx.lineWidth = 1;
+}
+
+let tideBorn = null;
+function tideGene(t){
+  const fade = Math.max(0, Math.min(1, (260 - cells[0].r*cam.s)/140));   // fades as a cell fills the view
+  if(fade <= 0 || !cells.length) return;
+  if(tideBorn === null) tideBorn = t;
+  const [ox, oy] = toScreen(0, 0), OR = 0.95*cam.s;
+  const age = reduce ? 0 : t - tideBorn, a = reduce ? -0.6 : -0.6 + age*0.35;      // it circles about once in 18 seconds
+  const r = OR*(1.22 + 0.06*((age/240) % 1));                                       // and drifts outward, then starts again
+  const mx = ox + r*Math.cos(a), my = oy + r*Math.sin(a);
+  const lead = a + 0.28;                                                             // the bulge runs a little ahead of the moon
+  cells.forEach(cl=>{
+    const p = cellXY(cl), ang = Math.atan2(p[1], p[0]), pull = Math.pow(Math.abs(Math.cos(ang - lead)), 6);
+    if(pull < 0.05) return;
+    const [x, y] = toScreen(...p), R = cl.r*cam.s;
+    ctx.globalAlpha = 0.32*pull*fade; ctx.fillStyle = C("--sea");
+    ctx.beginPath(); ctx.arc(x, y, R*1.15, 0, 7); ctx.fill();
+  });
+  ctx.globalAlpha = 0.25*fade; ctx.strokeStyle = C("--dawn"); ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
+  ctx.beginPath(); ctx.arc(ox, oy, r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.globalAlpha = 0.9*fade; ctx.fillStyle = C("--ink");
+  ctx.beginPath(); ctx.arc(mx, my, Math.max(3, OR*0.05), 0, 7); ctx.fill();
+  ctx.globalAlpha = 1;
 }
 
 function twins(t){
