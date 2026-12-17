@@ -99,8 +99,9 @@ Keep this table current: add a row whenever you add a page.
 | XI | `missing-rungs.html` | The Missing Rungs | ember | rung | Human to posthuman: superintelligence, superhappiness, superhealth, rung by rung |
 | XII | `way-out.html` | The Way Out Looks Wrong | dawn | stray | Deceptive problems: Einstein's combinatory play, Maxwell's top, Dijkstra's frontier, novelty search, evolution's play, can and can't |
 | XIII | `editable-body.html` | The Editable Body | sea | morph | Editing the body, easiest to hardest: one-letter base edit (baby KJ), the BCL11A brake (Casgevy), bioelectric shape (planaria, frog), polygenic height, the minimal cell's 149 unknown essential genes; the turn: knowledge is the limit |
+| XIV | `pain-gate.html` | The Pain Gate | ember | gate | Pain as a message with dials at every link: Nav1.7 from absent (Cox 2006) to stuck open (erythromelalgia), the spinal gate (Melzack & Wall 1965), FAAH-OUT (Jo Cameron, one patient), suzetrigine's real trial results; the turn: zero useless pain |
 
-Next page: **XIV**, hue **ember**. From V onward the hues cycle ember, dawn, sea.
+Next page: **XV**, hue **dawn**. From V onward the hues cycle ember, dawn, sea.
 
 ## Accuracy
 

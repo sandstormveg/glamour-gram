@@ -136,7 +136,11 @@ const PAGES = [
   {n:"XIII", slug:"editable-body.html", title:"The Editable Body", hue:"--sea", gene:"morph",
    hook:"How editable is a body, easiest to hardest? Flip one letter to mend a baby's liver, lift a brake to wake a sleeping gene, paint the voltage that grows a flatworm's head, push ten thousand dials for height, and meet the genes that keep a cell alive with no one knowing how.",
    effect:"Now and then a cell settles into a second stable form and holds it, until a neighbour's signal flips it back.",
-   sections:[["one-letter","One letter"],["one-gene","Lift the brake"],["shape","The shape layer"],["thousands","Ten thousand dials"],["unread","The parts we can't read"],["tablet","The tablet"]]}
+   sections:[["one-letter","One letter"],["one-gene","Lift the brake"],["shape","The shape layer"],["thousands","Ten thousand dials"],["unread","The parts we can't read"],["tablet","The tablet"]]},
+  {n:"XIV", slug:"pain-gate.html", title:"The Pain Gate", hue:"--ember", gene:"gate",
+   hook:"Pain is a message, and messages can be turned down. Dial one sodium channel from silence to fire, rub a bumped elbow to close a gate in your spine, meet a woman who smells her burns, and read the first trials of a new kind of painkiller.",
+   effect:"Now and then a cell flares, and its neighbours' touch dims the flare before it spreads.",
+   sections:[["silence","A boy who walked on coals"],["gate","Rub it better"],["dial","A woman who smells her burns"],["trial","The first new key"],["useless","Zero useless pain"]]}
 ];
 
 const css = getComputedStyle(document.documentElement);
@@ -392,6 +396,14 @@ const motif = {
       ctx.fillStyle = C("--sea"); ctx.beginPath(); ctx.moveTo(x + R*0.32, y - R*0.15); ctx.lineTo(x + R*0.56, y); ctx.lineTo(x + R*0.32, y + R*0.15); ctx.closePath(); ctx.fill();
     }
   },
+  gate(x,y,R,t){   // a flare that its neighbours' touch dims: two bars swing shut over an ember glow
+    const shut = 0.5 + 0.5*Math.sin(t*0.8);
+    ctx.fillStyle = C("--ember"); ctx.globalAlpha = 0.25 + 0.6*(1 - shut); ctx.beginPath(); ctx.arc(x, y, Math.max(2, R*0.32), 0, 7); ctx.fill();
+    ctx.globalAlpha = 0.85; ctx.fillStyle = C("--sea");
+    const gap = R*0.36*(1 - shut*0.8), bw = Math.max(1.5, R*0.1), bh = R*0.3;
+    ctx.fillRect(x - bw/2, y - gap - bh, bw, bh); ctx.fillRect(x - bw/2, y + gap, bw, bh);
+    ctx.globalAlpha = 1;
+  },
   glow(x,y,R,t){ ctx.fillStyle = C("--dawn"); ctx.globalAlpha = 0.5 + 0.3*Math.sin(t); ctx.beginPath(); ctx.arc(x,y,R*0.15,0,7); ctx.fill(); ctx.globalAlpha = 1; }
 };
 
@@ -549,6 +561,9 @@ function render(t, dt){
   // morph gene: now and then a cell settles into a second stable form and holds it, until a neighbour's signal flips it back
   if(has("morph")) morphGene(t, dt);
 
+  // gate gene: now and then a cell flares, and its neighbours' touch dims the flare before it spreads
+  if(has("gate")) gateGene(t, dt);
+
   // daydream gene: while it dreams, a haze closes in around it
   if(dream > 0){
     const vg = ctx.createRadialGradient(ox, oy, OR, ox, oy, OR + 0.5*Math.hypot(W, H));
@@ -689,6 +704,42 @@ function morphGene(t, dt){
     ctx.globalAlpha = 0.9*fade; ctx.fillStyle = C("--sea");
     ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0])*u, a[1] + (b[1] - a[1])*u, Math.max(1.5, cam.s*0.012), 0, 7); ctx.fill();
   }
+  ctx.globalAlpha = 1; ctx.lineWidth = 1;
+}
+
+/* ---------- gate gene: a cell flares like a pain signal; its nearest neighbours send touch, and the flare is gated down before it spreads ---------- */
+let gateFlare = null, gateTimer = 2.2;
+const gClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const gSmooth = (a, b, x) => { const u = gClamp((x - a)/(b - a), 0, 1); return u*u*(3 - 2*u); };
+const gRgba = (v, a) => { const n = parseInt(C(v).slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+function gateGene(t, dt){
+  const fade = Math.max(0, Math.min(1, (260 - cells[0].r*cam.s)/140));   // fades as a cell fills the view
+  if(fade <= 0 || !cells.length) return;
+  if(reduce){ if(!gateFlare || gateFlare.i >= cells.length) gateFlare = {i: Math.min(4, cells.length - 1), age: 1.2, nb: null}; }
+  else {
+    if(!gateFlare){
+      gateTimer -= dt;
+      if(gateTimer <= 0){ gateTimer = 3.5 + Math.random()*3; gateFlare = {i: (Math.random()*cells.length) | 0, age: 0, nb: null}; }
+    } else { gateFlare.age += dt; if(gateFlare.age > 3.2) gateFlare = null; }
+  }
+  if(!gateFlare) return;
+  const f = gateFlare, pi = cellXY(cells[f.i]);
+  if(!f.nb){   // its two nearest neighbours
+    f.nb = cells.map((c, k) => { const p = cellXY(c); return [k, Math.hypot(p[0] - pi[0], p[1] - pi[1])]; }).filter(d => d[0] !== f.i).sort((a, b) => a[1] - b[1]).slice(0, 2).map(d => d[0]);
+  }
+  const [x, y] = toScreen(...pi), R = cells[f.i].r*cam.s;
+  const touch = gSmooth(0.6, 1.6, f.age), flare = gSmooth(0, 0.5, f.age)*(1 - 0.85*touch)*(1 - gSmooth(2.6, 3.2, f.age));
+  const rg = ctx.createRadialGradient(x, y, R*0.4, x, y, R*(1.4 + 0.5*flare));      // the flare
+  rg.addColorStop(0, gRgba("--ember", 0.55*flare*fade)); rg.addColorStop(1, gRgba("--ember", 0));
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, R*(1.4 + 0.5*flare), 0, 7); ctx.fill();
+  f.nb.forEach((k, j) => {   // the neighbours' touch travels in and closes the gate
+    const [ax, ay] = toScreen(...cellXY(cells[k])), u = gClamp((f.age - 0.5 - j*0.15)/1.0, 0, 1);
+    if(u <= 0 || u >= 1 && touch >= 1 && f.age > 2.2) return;
+    ctx.globalAlpha = 0.85*fade*(1 - gSmooth(2.2, 2.8, f.age)); ctx.fillStyle = C("--sea");
+    ctx.beginPath(); ctx.arc(ax + (x - ax)*u, ay + (y - ay)*u, Math.max(1.5, cam.s*0.012), 0, 7); ctx.fill();
+  });
+  ctx.globalAlpha = 0.6*fade*touch*(1 - gSmooth(2.6, 3.2, f.age)); ctx.strokeStyle = C("--sea"); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(x, y, R + 3, 0, 7); ctx.stroke();                        // the gate closed around it
   ctx.globalAlpha = 1; ctx.lineWidth = 1;
 }
 
